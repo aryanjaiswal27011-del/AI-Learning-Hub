@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#200d24">
+<title>For You, This New Year</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#fff2eb;--muted:#e5c4d0;--gold:#f6c49d;--rose:#ff86aa}
+body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(ellipse at 80% 22%,#672c52 0,transparent 42%),radial-gradient(ellipse at 12% 70%,#48243f 0,transparent 45%),#1b0e22}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.4;background-image:radial-gradient(1px 1px at 18px 25px,#ffe1bf 90%,transparent),radial-gradient(1px 1px at 90px 75px,#fff 90%,transparent),radial-gradient(2px 2px at 150px 115px,#ff9cbd 70%,transparent);background-size:173px 137px,211px 183px,251px 221px}
+.wrap{position:relative;max-width:1100px;margin:auto;padding:28px 30px 38px}
+nav{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;font-family:Georgia,serif;font-size:19px;letter-spacing:.02em}
+.seal{display:grid;place-items:center;width:36px;height:36px;border:1px solid #d59b9b;border-radius:50%;color:var(--gold)}
+.tag{font-size:11px;letter-spacing:.19em;text-transform:uppercase;color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:24px;min-height:440px;padding:42px 0 30px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:650}
+.eyebrow:before{content:"";width:30px;height:1px;background:var(--gold)}
+h1,h2,p{margin:0}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(48px,7.4vw,94px);line-height:.99;font-weight:400;letter-spacing:-.055em;margin:20px 0}
+h1 em{display:block;color:var(--rose);font-weight:400}
+.intro{font-size:clamp(15px,1.7vw,19px);line-height:1.7;color:var(--muted);max-width:480px}
+.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+button{font:inherit;cursor:pointer;border:0;border-radius:100px;padding:13px 21px;font-weight:650;transition:transform .2s,background .2s}
+button:hover{transform:translateY(-2px)}
+button:focus-visible{outline:2px solid white;outline-offset:4px}
+.primary{color:#30152a;background:linear-gradient(120deg,#ffd4ba,#ff91b5);box-shadow:0 5px 24px #ff83a52b}
+.secondary{color:var(--ink);background:#ffffff0b;border:1px solid #ffffff38}
+.art{position:relative;display:grid;place-items:center;min-width:0}
+.art svg{width:100%;max-width:440px;overflow:visible;filter:drop-shadow(0 0 22px #fa6f9e35)}
+.pulse{transform-origin:220px 217px;animation:beat 3s ease-in-out infinite}
+.orbit{transform-origin:220px 217px;animation:turn 35s linear infinite}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.035)}}
+@keyframes turn{to{transform:rotate(360deg)}}
+.timecard,.letter{border:1px solid #f5bbca30;border-radius:24px;background:linear-gradient(125deg,#ffffff0e,#ffffff05);backdrop-filter:blur(12px)}
+.timecard{padding:21px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.timecard h2,.letter h2{font-family:Georgia,serif;font-weight:400;font-size:25px}
+.small{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px}
+.clock{display:flex;gap:8px}
+.unit{min-width:58px;text-align:center;padding:9px 10px;border-radius:13px;background:#170c2080;border:1px solid #ffffff16}
+.unit b{display:block;font-size:24px;font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
+.unit span{font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.letter{margin-top:18px;padding:24px 26px}
+.letter-head{display:flex;align-items:center;gap:12px}
+.letter-icon{font-size:25px;color:var(--gold)}
+#letterBody{margin:18px 0 0;padding-top:17px;border-top:1px solid #ffffff26;color:var(--muted);font-family:Georgia,serif;font-size:19px;line-height:1.75;white-space:pre-line}
+[hidden]{display:none!important}
+footer{text-align:center;margin-top:25px;color:var(--muted);font-size:12px;letter-spacing:.06em}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5;width:100%;height:100%}
+.floating-hearts{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.floating-hearts span{position:absolute;bottom:-45px;left:var(--x);font-size:var(--size);color:#ff9cbd;opacity:0;text-shadow:0 0 14px #ff70a9;animation:floatHeart var(--duration) linear var(--delay) infinite}
+@keyframes floatHeart{0%{transform:translate(0,0) rotate(-15deg);opacity:0}12%{opacity:.55}80%{opacity:.3}100%{transform:translate(35px,-110vh) rotate(25deg);opacity:0}}
+@media(max-width:700px){.wrap{padding:20px 18px 28px}.hero{grid-template-columns:1fr;gap:0;padding:32px 0 20px}.art{grid-row:1}.art svg{max-width:270px}.hero h1{margin:14px 0;font-size:clamp(48px,13vw,72px)}.timecard{flex-direction:column;align-items:flex-start}.clock{width:100%}.unit{flex:1;min-width:0}.tag{font-size:9px}.letter{padding:18px}.brand{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="floating-hearts" aria-hidden="true">
+<span style="--x:5%;--size:19px;--duration:13s;--delay:-4s">♥</span>
+<span style="--x:17%;--size:12px;--duration:17s;--delay:-11s">♥</span>
+<span style="--x:29%;--size:23px;--duration:19s;--delay:-6s">♥</span>
+<span style="--x:43%;--size:15px;--duration:15s;--delay:-9s">♥</span>
+<span style="--x:58%;--size:20px;--duration:18s;--delay:-2s">♥</span>
+<span style="--x:71%;--size:13px;--duration:14s;--delay:-8s">♥</span>
+<span style="--x:84%;--size:24px;--duration:20s;--delay:-14s">♥</span>
+<span style="--x:94%;--size:16px;--duration:16s;--delay:-5s">♥</span>
+</div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div class="wrap">
+<nav><div class="brand"><span class="seal">♥</span> For my love</div><span class="tag">New Year edition</span></nav>
+<main>
+<section class="hero">
+<div>
+<div class="eyebrow">A wish from my heart</div>
+<h1>Happy New Year <em>my love.</em></h1>
+<p class="intro">Another year begins, and my favorite thought is getting to make more memories with you.</p>
+<div class="actions">
+<button class="primary" id="openWish" aria-controls="letterBody" aria-expanded="false">♥ &nbsp; Open your letter</button>
+<button class="secondary" id="celebrate">✦ &nbsp; Celebrate</button>
+</div>
+</div>
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 440 440" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="halo"><stop stop-color="#ff9ab8" stop-opacity=".42"/><stop offset="1" stop-color="#ff83aa" stop-opacity="0"/></radialGradient>
+<linearGradient id="heart" x1="0" y1="0" x2=".9" y2="1"><stop stop-color="#ffe1c6"/><stop offset=".25" stop-color="#ff98b2"/><stop offset=".62" stop-color="#d94e83"/><stop offset="1" stop-color="#822c65"/></linearGradient>
+<linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0d4"/><stop offset=".5" stop-color="#ff9abb"/><stop offset="1" stop-color="#a75d86"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="6"/></filter>
+</defs>
+<circle cx="220" cy="217" r="210" fill="url(#halo)"/>
+<g fill="none" stroke="url(#rim)">
+<circle cx="220" cy="217" r="174" opacity=".48"/>
+<circle cx="220" cy="217" r="156" opacity=".32"/>
+<circle cx="220" cy="217" r="193" stroke-dasharray="2 7" opacity=".35"/>
+<ellipse cx="220" cy="217" rx="207" ry="66" transform="rotate(-29 220 217)" opacity=".65"/>
+</g>
+<g class="orbit" fill="#ffdfb9"><circle cx="220" cy="43" r="4"/><circle cx="394" cy="217" r="3"/><circle cx="220" cy="391" r="3"/><circle cx="46" cy="217" r="4"/></g>
+<g class="pulse">
+<path d="M220 320 C194 295 110 247 110 182 C110 124 178 105 220 158 C262 105 330 124 330 182 C330 247 246 295 220 320Z" fill="#ff76a2" filter="url(#glow)" opacity=".75"/>
+<path d="M220 320 C194 295 110 247 110 182 C110 124 178 105 220 158 C262 105 330 124 330 182 C330 247 246 295 220 320Z" fill="url(#heart)" stroke="#ffd6bd" stroke-width="1.5"/>
+<path d="M133 176 C136 146 165 133 189 143" fill="none" stroke="#fff0dd" stroke-width="5" stroke-linecap="round" opacity=".7"/>
+<path d="M220 294 C196 271 129 227 129 186 C129 147 182 128 220 175 C258 128 311 147 311 186 C311 227 244 271 220 294Z" fill="none" stroke="#ffd5c9" opacity=".38"/>
+</g>
+<g fill="#ffe0ba"><path d="M70 98 l4 13 13 4 -13 4 -4 13 -4 -13 -13 -4 13 -4z"/><path d="M365 287 l3 9 9 3 -9 3 -3 9 -3 -9 -9 -3 9 -3z"/><path d="M344 77 l2 7 7 2 -7 2 -2 7 -2 -7 -7 -2 7 -2z"/></g>
+</svg>
+</div>
+</section>
+<section class="timecard">
+<div><h2>Until the new year</h2><p class="small" id="yearLabel">Counting down to midnight in your local time.</p></div>
+<div class="clock" aria-label="New Year countdown">
+<div class="unit"><b id="days">00</b><span>Days</span></div>
+<div class="unit"><b id="hours">00</b><span>Hours</span></div>
+<div class="unit"><b id="minutes">00</b><span>Minutes</span></div>
+<div class="unit"><b id="seconds">00</b><span>Seconds</span></div>
+</div>
+</section>
+<section class="letter">
+<div class="letter-head"><span class="letter-icon">✉</span><div><h2>A little letter for you</h2><p class="small">Tap “Open your letter” to read it.</p></div></div>
+<div id="letterBody" hidden>Dear Shivi,
+
+Thank you for being part of my life. Every conversation, laugh, and little moment with you has made this year special to me.
+
+In the year ahead, I wish you happiness, peace, and the courage to follow your dreams. I hope we keep supporting each other and making memories we can look back on fondly.
+
+Happy New Year. I love you. ♥</div>
+</section>
+</main>
+<footer>Made with love, just for you ♥</footer>
+</div>
+<script>
+const byId=id=>document.getElementById(id);
+function updateClock(){
+  const now=new Date();
+  const next=new Date(now.getFullYear()+1,0,1);
+  const total=Math.max(0,Math.floor((next-now)/1000));
+  const values=[Math.floor(total/86400),Math.floor(total/3600)%24,Math.floor(total/60)%60,total%60];
+  ["days","hours","minutes","seconds"].forEach((id,i)=>byId(id).textContent=String(values[i]).padStart(2,"0"));
+  byId("yearLabel").textContent="Counting down to "+next.getFullYear()+" in your local time.";
+}
+updateClock();
+setInterval(updateClock,1000);
+byId("openWish").onclick=()=>{
+  const body=byId("letterBody");
+  body.hidden=!body.hidden;
+  byId("openWish").textContent=body.hidden?"♥  Open your letter":"♥  Close your letter";
+  byId("openWish").setAttribute("aria-expanded",String(!body.hidden));
+  if(!body.hidden){body.scrollIntoView({behavior:"smooth",block:"nearest"});celebrate();}
+};
+let frame;
+function celebrate(){
+  if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  const c=byId("confetti"),ctx=c.getContext("2d");
+  cancelAnimationFrame(frame);
+  const w=innerWidth,h=innerHeight,dpr=Math.min(devicePixelRatio||1,2);
+  c.width=w*dpr;c.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const colors=["#ff8eaf","#f9c99b","#fff0de","#d77aa9"];
+  const pieces=Array.from({length:140},()=>({x:Math.random()*w,y:-Math.random()*h,v:2+Math.random()*4,angle:Math.random()*6,spin:Math.random()*.1-.05,size:3+Math.random()*5,color:colors[Math.floor(Math.random()*4)]}));
+  const start=performance.now();
+  function draw(t){
+    ctx.clearRect(0,0,w,h);
+    for(const p of pieces){
+      p.y+=p.v;p.x+=Math.sin(p.angle)*1.4;p.angle+=p.spin;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.angle);ctx.fillStyle=p.color;ctx.fillRect(-p.size/2,-p.size/2,p.size,p.size*.6);ctx.restore();
+    }
+    if(t-start<5500&&pieces.some(p=>p.y<h+20))frame=requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,w,h);
+  }
+  frame=requestAnimationFrame(draw);
+}
+byId("celebrate").onclick=celebrate;
+</script>
+</body>
+</html>
+
